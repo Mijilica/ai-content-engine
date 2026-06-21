@@ -1,63 +1,47 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
+    const apiKey = process.env.GROQ_API_KEY;
+
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "GROQ_API_KEY missing" },
+        { status: 500 }
+      );
+    }
+
     const body = await req.json();
-    const input = body.input;
+    const { input } = body;
 
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
-        messages: [
-          {
-            role: "system",
-            content: `
-You are a viral social media strategist for small businesses.
-
-Your job:
-- Detect the type of business from user input
-- Generate HIGHLY PRACTICAL viral content ideas
-- Focus on Instagram Reels, TikTok, and short-form video
-- Always adapt content to the business type
-
-OUTPUT FORMAT (strict):
-1. Hook (attention grabber)
-2. Video idea (step-by-step visual)
-3. Caption
-4. Hashtags
-5. Posting tip
-
-Style:
-- Practical, not generic
-- No vague marketing talk
-- Very actionable
-- Optimized for virality
-            `,
-          },
-          {
-            role: "user",
-            content: `Business: ${input}`,
-          },
-        ],
-        temperature: 0.9,
-      }),
-    });
+    const response = await fetch(
+      "https://api.groq.com/openai/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: "llama-3.1-8b-instant",
+          messages: [
+            {
+              role: "user",
+              content: input,
+            },
+          ],
+        }),
+      }
+    );
 
     const data = await response.json();
 
-    const result =
-      data?.choices?.[0]?.message?.content || "No response";
+    const result = data?.choices?.[0]?.message?.content;
 
     return NextResponse.json({ result });
-
-  } catch (error) {
+  } catch (err) {
     return NextResponse.json(
-      { result: "Error generating content" },
+      { error: "Server error" },
       { status: 500 }
     );
   }
