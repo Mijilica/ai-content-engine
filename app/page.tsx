@@ -2,256 +2,148 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main style={styles.page}>
-      <div style={styles.bgGlow} />
+    <main className="relative min-h-screen bg-[#070A12] text-white overflow-hidden">
+
+      {/* BACKGROUND GLOW */}
+      <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-gradient-to-r from-purple-600/30 to-blue-600/30 blur-[140px] rounded-full" />
+
+      <div className="absolute inset-0 opacity-[0.04] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]" />
+
+      {/* NAV */}
+      <header className="relative z-10 flex justify-between items-center px-10 py-6">
+        <div className="font-semibold tracking-wide text-purple-300">
+          AI Content Engine
+        </div>
+
+        <Link href="/generate">
+          <button className="px-5 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            Open App
+          </button>
+        </Link>
+      </header>
 
       {/* HERO */}
-      <section style={styles.hero}>
-        <div style={styles.badge}>AI Content Engine</div>
+      <section className="relative z-10 flex flex-col items-center text-center px-6 pt-24">
 
-        <h1 style={styles.title}>
-          Turn any business into viral social content in seconds
+        <div className="px-4 py-1 rounded-full border border-white/10 bg-white/5 text-purple-300 text-sm mb-6">
+          AI-powered viral content system
+        </div>
+
+        <h1 className="text-5xl md:text-6xl font-bold leading-tight max-w-3xl">
+          Turn any business into viral short-form content
         </h1>
 
-        <p style={styles.subtitle}>
-          Generate hooks, reels, captions & hashtags instantly using AI.
-          Built for creators, agencies & small businesses.
+        <p className="mt-6 text-gray-400 max-w-xl text-lg">
+          Generate hooks, TikTok ideas, Instagram reels, captions and hashtags instantly using AI trained for virality.
         </p>
 
-        <div style={styles.ctaRow}>
+        <div className="mt-10 flex gap-4">
           <Link href="/generate">
-            <button style={styles.primaryBtn}>
+            <button className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:opacity-90 transition font-medium">
               Try Free
             </button>
           </Link>
 
           <a href="#demo">
-            <button style={styles.secondaryBtn}>
+            <button className="px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition">
               See Demo
             </button>
           </a>
         </div>
+
+        <p className="mt-6 text-xs text-gray-500">
+          No credit card required • 3 free generations
+        </p>
       </section>
 
       {/* DEMO */}
-      <section id="demo" style={styles.section}>
-        <h2 style={styles.h2}>See AI in action</h2>
+      <section id="demo" className="relative z-10 mt-32 px-6 flex justify-center">
+        <div className="w-full max-w-2xl rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 hover:scale-[1.01] transition">
 
-        <div style={styles.card}>
-          <div style={styles.label}>Input</div>
-          <p style={styles.text}>Business: Nail Salon</p>
+          <p className="text-purple-300 text-sm mb-3">Live AI Output</p>
 
-          <div style={styles.divider} />
+          <div className="space-y-4 text-gray-300 text-sm">
 
-          <div style={styles.label}>Output</div>
+            <div>
+              <p className="text-white font-medium">🔥 Hook</p>
+              <p>“Most businesses lose customers in the first 3 seconds…”</p>
+            </div>
 
-          <p style={styles.text}>
-            🔥 Hook: Stop ruining your first impression…
-          </p>
+            <div>
+              <p className="text-white font-medium">🎬 Video Idea</p>
+              <p>Split-screen transformation: boring vs viral content strategy</p>
+            </div>
 
-          <p style={styles.text}>
-            🎥 Viral Reel: Before/After nail transformation with slow reveal
-          </p>
+            <div>
+              <p className="text-white font-medium">✍️ Caption</p>
+              <p>Stop posting randomly. Start posting content that converts.</p>
+            </div>
 
-          <p style={styles.text}>
-            ✍️ Caption: Book your transformation today
-          </p>
+            <div>
+              <p className="text-white font-medium"># Hashtags</p>
+              <p>#marketing #viral #contentcreator #ai</p>
+            </div>
 
-          <p style={styles.text}>
-            #nails #beauty #viral #reels
-          </p>
+          </div>
         </div>
       </section>
 
       {/* FEATURES */}
-      <section style={styles.section}>
-        <h2 style={styles.h2}>Why creators use it</h2>
+      <section className="relative z-10 mt-32 px-6">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-bold">Built for virality</h2>
+          <p className="text-gray-500 mt-2">Not generic AI — optimized for short-form content</p>
+        </div>
 
-        <div style={styles.grid}>
-          <div style={styles.feature}>
-            🔥 Viral Hooks
-          </div>
-          <div style={styles.feature}>
-            🎬 Reel Ideas
-          </div>
-          <div style={styles.feature}>
-            ✍️ Captions
-          </div>
-          <div style={styles.feature}>
-            🚀 Hashtags
-          </div>
+        <div className="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+
+          {[
+            "Viral Hooks",
+            "Reels Ideas",
+            "TikTok Scripts",
+            "Captions",
+            "Hashtags",
+            "Content Strategy"
+          ].map((item) => (
+            <div
+              key={item}
+              className="p-5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition"
+            >
+              {item}
+            </div>
+          ))}
+
         </div>
       </section>
 
       {/* PRICING */}
-      <section style={styles.section}>
-        <h2 style={styles.h2}>Simple pricing</h2>
+      <section className="relative z-10 mt-32 px-6 pb-32 text-center">
 
-        <div style={styles.pricingCard}>
-          <div>
-            <h3>Free</h3>
-            <p>3 generations</p>
-          </div>
+        <h2 className="text-3xl font-bold mb-10">Simple pricing</h2>
 
-          <div style={styles.divider} />
+        <div className="max-w-md mx-auto rounded-2xl border border-purple-500/30 bg-white/5 p-8">
 
-          <div>
-            <h3 style={{ color: "#a78bfa" }}>Pro — €9.99/mo</h3>
-            <p>Unlimited AI content</p>
-          </div>
+          <div className="text-gray-400">Free</div>
+          <div className="text-2xl font-bold mt-1">3 generations</div>
+
+          <div className="my-6 h-px bg-white/10" />
+
+          <div className="text-purple-300">Pro</div>
+          <div className="text-2xl font-bold mt-1">€9.99 / month</div>
+
+          <p className="text-gray-500 mt-2 text-sm">
+            Unlimited viral content generation
+          </p>
 
           <Link href="/generate">
-            <button style={styles.primaryBtn}>
-              Start Now
+            <button className="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:opacity-90 transition">
+              Upgrade
             </button>
           </Link>
+
         </div>
       </section>
+
     </main>
   );
 }
-
-const styles: any = {
-  page: {
-    minHeight: "100vh",
-    background: "#070A12",
-    color: "white",
-    fontFamily: "Inter, Arial",
-    padding: "40px",
-    overflow: "hidden",
-    position: "relative",
-  },
-
-  bgGlow: {
-    position: "absolute",
-    top: "-200px",
-    left: "50%",
-    width: "600px",
-    height: "600px",
-    background: "radial-gradient(circle, #7c3aed55, transparent 60%)",
-    transform: "translateX(-50%)",
-    filter: "blur(60px)",
-    zIndex: 0,
-  },
-
-  hero: {
-    textAlign: "center",
-    maxWidth: "900px",
-    margin: "0 auto",
-    position: "relative",
-    zIndex: 1,
-  },
-
-  badge: {
-    display: "inline-block",
-    padding: "8px 14px",
-    borderRadius: "999px",
-    background: "#111827",
-    border: "1px solid #2b2f3a",
-    color: "#a78bfa",
-    fontSize: "12px",
-    marginBottom: "20px",
-  },
-
-  title: {
-    fontSize: "52px",
-    fontWeight: "700",
-    lineHeight: "1.1",
-  },
-
-  subtitle: {
-    marginTop: "20px",
-    fontSize: "18px",
-    color: "#9ca3af",
-  },
-
-  ctaRow: {
-    marginTop: "30px",
-    display: "flex",
-    justifyContent: "center",
-    gap: "12px",
-  },
-
-  primaryBtn: {
-    padding: "12px 20px",
-    background: "#7c3aed",
-    border: "none",
-    borderRadius: "10px",
-    color: "white",
-    cursor: "pointer",
-    fontWeight: "600",
-  },
-
-  secondaryBtn: {
-    padding: "12px 20px",
-    background: "transparent",
-    border: "1px solid #2b2f3a",
-    borderRadius: "10px",
-    color: "white",
-    cursor: "pointer",
-  },
-
-  section: {
-    marginTop: "100px",
-    textAlign: "center",
-    position: "relative",
-    zIndex: 1,
-  },
-
-  h2: {
-    fontSize: "28px",
-    marginBottom: "30px",
-  },
-
-  card: {
-    maxWidth: "600px",
-    margin: "0 auto",
-    padding: "20px",
-    background: "rgba(17,24,39,0.7)",
-    border: "1px solid #2b2f3a",
-    borderRadius: "16px",
-    backdropFilter: "blur(10px)",
-    textAlign: "left",
-  },
-
-  label: {
-    fontSize: "12px",
-    color: "#a78bfa",
-    marginBottom: "6px",
-  },
-
-  text: {
-    color: "#d1d5db",
-    marginBottom: "10px",
-  },
-
-  divider: {
-    height: "1px",
-    background: "#2b2f3a",
-    margin: "12px 0",
-  },
-
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(2,1fr)",
-    gap: "12px",
-    maxWidth: "500px",
-    margin: "0 auto",
-  },
-
-  feature: {
-    padding: "16px",
-    background: "rgba(17,24,39,0.7)",
-    border: "1px solid #2b2f3a",
-    borderRadius: "12px",
-  },
-
-  pricingCard: {
-    maxWidth: "420px",
-    margin: "0 auto",
-    padding: "24px",
-    borderRadius: "16px",
-    background: "rgba(17,24,39,0.7)",
-    border: "1px solid #7c3aed",
-  },
-};
