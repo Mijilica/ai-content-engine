@@ -3,108 +3,105 @@ import Link from "next/link";
 export default function Home() {
   return (
     <main style={styles.page}>
+      <div style={styles.bgGlow} />
+
+      {/* HERO */}
       <section style={styles.hero}>
-        <div style={styles.badge}>
-          🚀 AI Powered Content Creation
-        </div>
+        <div style={styles.badge}>AI Content Engine</div>
 
         <h1 style={styles.title}>
-          Create Viral Social Media Content in Seconds
+          Turn any business into viral social content in seconds
         </h1>
 
         <p style={styles.subtitle}>
-          Generate viral hooks, Reel ideas, captions and hashtags
-          tailored specifically for your business with AI.
+          Generate hooks, reels, captions & hashtags instantly using AI.
+          Built for creators, agencies & small businesses.
         </p>
 
-        <Link href="/generate">
-          <button style={styles.button}>
-            Try Free — 3 Generations
-          </button>
-        </Link>
+        <div style={styles.ctaRow}>
+          <Link href="/generate">
+            <button style={styles.primaryBtn}>
+              Try Free
+            </button>
+          </Link>
+
+          <a href="#demo">
+            <button style={styles.secondaryBtn}>
+              See Demo
+            </button>
+          </a>
+        </div>
       </section>
 
-      <section style={styles.demo}>
-        <h2 style={styles.sectionTitle}>
-          See AI in Action
-        </h2>
+      {/* DEMO */}
+      <section id="demo" style={styles.section}>
+        <h2 style={styles.h2}>See AI in action</h2>
 
         <div style={styles.card}>
-          <p>
-            <strong>Business:</strong> Nail Salon
+          <div style={styles.label}>Input</div>
+          <p style={styles.text}>Business: Nail Salon</p>
+
+          <div style={styles.divider} />
+
+          <div style={styles.label}>Output</div>
+
+          <p style={styles.text}>
+            🔥 Hook: Stop ruining your first impression…
           </p>
 
-          <hr style={styles.line} />
-
-          <p>
-            🔥 Hook: "Your nails are the first thing people notice..."
+          <p style={styles.text}>
+            🎥 Viral Reel: Before/After nail transformation with slow reveal
           </p>
 
-          <p>
-            🎥 Reel Idea:
-            Show a dramatic before/after transformation.
+          <p style={styles.text}>
+            ✍️ Caption: Book your transformation today
           </p>
 
-          <p>
-            ✍️ Caption:
-            Book your next appointment and shine with confidence.
-          </p>
-
-          <p>
-            #Nails #Beauty #Reels
+          <p style={styles.text}>
+            #nails #beauty #viral #reels
           </p>
         </div>
       </section>
 
-      <section style={styles.features}>
-        <h2 style={styles.sectionTitle}>
-          Everything You Need to Go Viral
-        </h2>
+      {/* FEATURES */}
+      <section style={styles.section}>
+        <h2 style={styles.h2}>Why creators use it</h2>
 
         <div style={styles.grid}>
-
-          <div style={styles.featureCard}>
-            🔥 <h3>Viral Hooks</h3>
-            <p>Capture attention in the first 3 seconds.</p>
+          <div style={styles.feature}>
+            🔥 Viral Hooks
           </div>
-
-          <div style={styles.featureCard}>
-            🎬 <h3>Video Ideas</h3>
-            <p>Ready-to-film Reels and TikToks.</p>
+          <div style={styles.feature}>
+            🎬 Reel Ideas
           </div>
-
-          <div style={styles.featureCard}>
-            ✍️ <h3>Captions</h3>
-            <p>Persuasive text that drives engagement.</p>
+          <div style={styles.feature}>
+            ✍️ Captions
           </div>
-
-          <div style={styles.featureCard}>
-            📈 <h3>Hashtags</h3>
-            <p>Reach more people with optimized tags.</p>
+          <div style={styles.feature}>
+            🚀 Hashtags
           </div>
-
         </div>
       </section>
 
-      <section style={styles.pricing}>
-        <h2 style={styles.sectionTitle}>
-          Simple Pricing
-        </h2>
+      {/* PRICING */}
+      <section style={styles.section}>
+        <h2 style={styles.h2}>Simple pricing</h2>
 
-        <div style={styles.priceCard}>
-          <h3>Free</h3>
-          <p>3 AI generations</p>
+        <div style={styles.pricingCard}>
+          <div>
+            <h3>Free</h3>
+            <p>3 generations</p>
+          </div>
 
-          <hr style={styles.line} />
+          <div style={styles.divider} />
 
-          <h3>
-            Pro — €9.99/month
-          </h3>
-
-          <p>Unlimited content generation</p>
+          <div>
+            <h3 style={{ color: "#a78bfa" }}>Pro — €9.99/mo</h3>
+            <p>Unlimited AI content</p>
+          </div>
 
           <Link href="/generate">
-            <button style={styles.button}>
+            <button style={styles.primaryBtn}>
               Start Now
             </button>
           </Link>
@@ -114,104 +111,147 @@ export default function Home() {
   );
 }
 
-
 const styles: any = {
   page: {
     minHeight: "100vh",
-    background: "#0b0f19",
+    background: "#070A12",
     color: "white",
-    fontFamily: "Arial",
-    padding: "30px",
+    fontFamily: "Inter, Arial",
+    padding: "40px",
+    overflow: "hidden",
+    position: "relative",
+  },
+
+  bgGlow: {
+    position: "absolute",
+    top: "-200px",
+    left: "50%",
+    width: "600px",
+    height: "600px",
+    background: "radial-gradient(circle, #7c3aed55, transparent 60%)",
+    transform: "translateX(-50%)",
+    filter: "blur(60px)",
+    zIndex: 0,
   },
 
   hero: {
     textAlign: "center",
     maxWidth: "900px",
-    margin: "60px auto",
+    margin: "0 auto",
+    position: "relative",
+    zIndex: 1,
   },
 
   badge: {
-    background: "#1e293b",
     display: "inline-block",
-    padding: "8px 18px",
-    borderRadius: "20px",
-    color: "#8b5cf6",
-    marginBottom: "25px",
-  },
-
-  title: {
-    fontSize: "56px",
-    lineHeight: "1.1",
+    padding: "8px 14px",
+    borderRadius: "999px",
+    background: "#111827",
+    border: "1px solid #2b2f3a",
+    color: "#a78bfa",
+    fontSize: "12px",
     marginBottom: "20px",
   },
 
-  subtitle: {
-    fontSize: "22px",
-    color: "#9ca3af",
-    marginBottom: "30px",
+  title: {
+    fontSize: "52px",
+    fontWeight: "700",
+    lineHeight: "1.1",
   },
 
-  button: {
-    background: "#7c3aed",
-    color: "white",
-    border: "none",
-    padding: "15px 30px",
-    borderRadius: "12px",
+  subtitle: {
+    marginTop: "20px",
     fontSize: "18px",
+    color: "#9ca3af",
+  },
+
+  ctaRow: {
+    marginTop: "30px",
+    display: "flex",
+    justifyContent: "center",
+    gap: "12px",
+  },
+
+  primaryBtn: {
+    padding: "12px 20px",
+    background: "#7c3aed",
+    border: "none",
+    borderRadius: "10px",
+    color: "white",
+    cursor: "pointer",
+    fontWeight: "600",
+  },
+
+  secondaryBtn: {
+    padding: "12px 20px",
+    background: "transparent",
+    border: "1px solid #2b2f3a",
+    borderRadius: "10px",
+    color: "white",
     cursor: "pointer",
   },
 
-  sectionTitle: {
+  section: {
+    marginTop: "100px",
     textAlign: "center",
-    fontSize: "36px",
+    position: "relative",
+    zIndex: 1,
+  },
+
+  h2: {
+    fontSize: "28px",
     marginBottom: "30px",
   },
 
-  demo: {
-    maxWidth: "700px",
-    margin: "80px auto",
-  },
-
   card: {
-    background: "#111827",
-    border: "1px solid #374151",
+    maxWidth: "600px",
+    margin: "0 auto",
+    padding: "20px",
+    background: "rgba(17,24,39,0.7)",
+    border: "1px solid #2b2f3a",
     borderRadius: "16px",
-    padding: "25px",
+    backdropFilter: "blur(10px)",
+    textAlign: "left",
   },
 
-  line: {
-    borderColor: "#374151",
-    margin: "15px 0",
+  label: {
+    fontSize: "12px",
+    color: "#a78bfa",
+    marginBottom: "6px",
   },
 
-  features: {
-    margin: "100px auto",
-    maxWidth: "1000px",
+  text: {
+    color: "#d1d5db",
+    marginBottom: "10px",
+  },
+
+  divider: {
+    height: "1px",
+    background: "#2b2f3a",
+    margin: "12px 0",
   },
 
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-    gap: "20px",
-  },
-
-  featureCard: {
-    background: "#111827",
-    padding: "25px",
-    borderRadius: "16px",
-    border: "1px solid #374151",
-  },
-
-  pricing: {
+    gridTemplateColumns: "repeat(2,1fr)",
+    gap: "12px",
     maxWidth: "500px",
-    margin: "100px auto",
+    margin: "0 auto",
   },
 
-  priceCard: {
-    background: "#111827",
-    padding: "30px",
+  feature: {
+    padding: "16px",
+    background: "rgba(17,24,39,0.7)",
+    border: "1px solid #2b2f3a",
+    borderRadius: "12px",
+  },
+
+  pricingCard: {
+    maxWidth: "420px",
+    margin: "0 auto",
+    padding: "24px",
     borderRadius: "16px",
-    textAlign: "center",
+    background: "rgba(17,24,39,0.7)",
     border: "1px solid #7c3aed",
   },
 };
